@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="SG Retirement Check banner: Can you retire in Singapore? Example result: Not yet. Save S$550 more a month to retire at 60. Monthly gap S$1,090. Cash pot at 60 S$397,273.">
+  <defs>
+    <radialGradient id="glowGreen" cx="0.88" cy="0.12" r="0.55">
+      <stop offset="0" stop-color="#2E7A5C" stop-opacity="0.17"/>
+      <stop offset="1" stop-color="#2E7A5C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCoral" cx="0.04" cy="1" r="0.45">
+      <stop offset="0" stop-color="#E29874" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#E29874" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dotFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.35" stop-color="#000"/>
+      <stop offset="0.9" stop-color="#fff"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#143C2E" opacity="0.45"/>
+    </pattern>
+    <mask id="dotMask"><rect width="1280" height="640" fill="url(#dotFade)"/></mask>
+    <linearGradient id="cardGrad" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#173D2F"/>
+      <stop offset="0.58" stop-color="#102A21"/>
+      <stop offset="1" stop-color="#0D231B"/>
+    </linearGradient>
+    <radialGradient id="cardGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#58AE8B" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#58AE8B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cardShadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="26" stdDeviation="26" flood-color="#0A1E17" flood-opacity="0.42"/>
+    </filter>
+    <clipPath id="cardClip"><rect x="760" y="102" width="456" height="442" rx="28"/></clipPath>
+  </defs>
+
+  <rect width="1280" height="640" fill="#F4F0E7"/>
+  <rect width="1280" height="640" fill="url(#glowGreen)"/>
+  <rect width="1280" height="640" fill="url(#glowCoral)"/>
+  <rect width="1280" height="640" fill="url(#dots)" mask="url(#dotMask)" opacity="0.3"/>
+
+  <!-- Brand -->
+  <rect x="64" y="62" width="40" height="40" rx="12" fill="#143C2E"/>
+  <path d="M74 77h20M74 82h13M74 87h20" fill="none" stroke="#F8F3E8" stroke-width="3.1" stroke-linecap="round"/>
+  <circle cx="92.5" cy="82" r="2.8" fill="#F1A27F"/>
+  <text x="116" y="88" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="650" letter-spacing="-0.3" fill="#142B22">SG Retirement Check</text>
+  <text x="716" y="86" text-anchor="end" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.15" fill="#6F7E74">CHECKED 29 DEC 2026</text>
+
+  <!-- Hero copy -->
+  <line x1="64" y1="187" x2="90" y2="187" stroke="#1F6A4C" stroke-width="2" stroke-linecap="round"/>
+  <text x="100" y="191" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#1F6A4C">SINGAPORE · CPF LIFE · NO LOGIN</text>
+  <text x="64" y="298" font-family="'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif" font-size="94" font-weight="500" letter-spacing="-3.5" fill="#142B22">Can you <tspan font-style="italic" fill="#1E6A4B">retire</tspan></text>
+  <text x="64" y="385" font-family="'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif" font-size="94" font-weight="500" letter-spacing="-3.5" fill="#142B22">in Singapore?</text>
+  <text x="64" y="439" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="19" fill="#43564C">See your monthly gap, your CPF LIFE payout, and whether</text>
+  <text x="64" y="467" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="19" fill="#43564C">your money lasts to 95. In today’s dollars.</text>
+
+  <text x="64" y="584" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="550" fill="#59695F">Free and private<tspan fill="#D48763" dx="12">•</tspan><tspan dx="12">No backend</tspan><tspan fill="#D48763" dx="12">•</tspan><tspan dx="12">Official CPF figures, labelled estimates</tspan></text>
+
+  <!-- Result card -->
+  <rect x="760" y="102" width="456" height="442" rx="28" fill="#0F261E" filter="url(#cardShadow)"/>
+  <rect x="760" y="102" width="456" height="442" rx="28" fill="url(#cardGrad)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <g clip-path="url(#cardClip)">
+    <circle cx="1210" cy="130" r="230" fill="url(#cardGlow)"/>
+    <circle cx="1264" cy="524" r="130" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+  </g>
+
+  <text x="788" y="142" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.85" fill="#F1A27F">YOUR RESULT</text>
+  <rect x="1012" y="128" width="176" height="23" rx="11.5" fill="none" stroke="rgba(185,212,198,0.3)" stroke-width="1"/>
+  <text x="1100" y="143" text-anchor="middle" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="8.8" font-weight="700" letter-spacing="1.1" fill="#B9D4C6">ESTIMATE · TODAY’S DOLLARS</text>
+
+  <text x="788" y="229" font-family="'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif" font-size="76" font-weight="500" letter-spacing="-2.6" fill="#FBF7EE">Not yet.</text>
+  <text x="788" y="277" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="19" fill="#E7E4D8">Save <tspan fill="#F6A57F" font-weight="700">S$550</tspan> more a month to retire at 60.</text>
+
+  <line x1="788" y1="299" x2="1188" y2="299" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+  <text x="788" y="319" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="650" letter-spacing="0.9" fill="#9DBBAE">MONTHLY GAP FROM 65</text>
+  <text x="788" y="342" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="650" letter-spacing="-0.4" fill="#FBF7EE">S$1,090</text>
+  <text x="1046" y="319" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="650" letter-spacing="0.9" fill="#9DBBAE">CASH POT AT 60</text>
+  <text x="1046" y="342" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="650" letter-spacing="-0.4" fill="#FBF7EE">S$397,273</text>
+
+  <rect x="788" y="372" width="400" height="138" rx="14" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+  <g transform="translate(802 381)" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+    <line x1="4" y1="18" x2="360" y2="18" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+    <line x1="4" y1="50" x2="360" y2="50" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+    <line x1="4" y1="82" x2="360" y2="82" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+    <rect x="6.19" y="18" width="5.8" height="64" rx="1.8" fill="#58AE8B"/>
+    <rect x="16.36" y="23.33" width="5.8" height="58.67" rx="1.8" fill="#58AE8B"/>
+    <rect x="26.53" y="28.75" width="5.8" height="53.25" rx="1.8" fill="#58AE8B"/>
+    <rect x="36.7" y="34.24" width="5.8" height="47.76" rx="1.8" fill="#58AE8B"/>
+    <rect x="46.87" y="39.81" width="5.8" height="42.19" rx="1.8" fill="#58AE8B"/>
+    <rect x="57.04" y="41.47" width="5.8" height="40.53" rx="1.8" fill="#F1A27F"/>
+    <rect x="67.21" y="43.24" width="5.8" height="38.76" rx="1.8" fill="#F1A27F"/>
+    <rect x="77.39" y="45.1" width="5.8" height="36.9" rx="1.8" fill="#F1A27F"/>
+    <rect x="87.56" y="47.07" width="5.8" height="34.93" rx="1.8" fill="#F1A27F"/>
+    <rect x="97.73" y="49.14" width="5.8" height="32.86" rx="1.8" fill="#F1A27F"/>
+    <rect x="107.9" y="51.31" width="5.8" height="30.69" rx="1.8" fill="#F1A27F"/>
+    <rect x="118.07" y="53.59" width="5.8" height="28.41" rx="1.8" fill="#F1A27F"/>
+    <rect x="128.24" y="55.97" width="5.8" height="26.03" rx="1.8" fill="#F1A27F"/>
+    <rect x="138.41" y="58.45" width="5.8" height="23.55" rx="1.8" fill="#F1A27F"/>
+    <rect x="148.59" y="61.04" width="5.8" height="20.96" rx="1.8" fill="#F1A27F"/>
+    <rect x="158.76" y="63.73" width="5.8" height="18.27" rx="1.8" fill="#F1A27F"/>
+    <rect x="168.93" y="66.52" width="5.8" height="15.48" rx="1.8" fill="#F1A27F"/>
+    <rect x="179.1" y="69.42" width="5.8" height="12.58" rx="1.8" fill="#F1A27F"/>
+    <rect x="189.27" y="72.42" width="5.8" height="9.58" rx="1.8" fill="#F1A27F"/>
+    <rect x="199.44" y="75.53" width="5.8" height="6.47" rx="1.8" fill="#F1A27F"/>
+    <rect x="209.61" y="78.74" width="5.8" height="3.26" rx="1.8" fill="#F1A27F"/>
+    <line x1="217.6" y1="9" x2="217.6" y2="82" stroke="#F1A27F" stroke-width="1.4" stroke-dasharray="3 4"/>
+    <text x="9.09" y="100" text-anchor="middle" fill="#9FB9AC" font-size="10" font-weight="600">60</text>
+    <text x="110.8" y="100" text-anchor="middle" fill="#9FB9AC" font-size="10" font-weight="600">70</text>
+    <text x="212.51" y="100" text-anchor="middle" fill="#9FB9AC" font-size="10" font-weight="600">80</text>
+    <text x="314.23" y="100" text-anchor="middle" fill="#9FB9AC" font-size="10" font-weight="600">90</text>
+    <text x="365.09" y="100" text-anchor="middle" fill="#9FB9AC" font-size="10" font-weight="600">95</text>
+  </g>
+  <text x="800" y="499" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="650" fill="#F1A27F">Runs out at 81</text>
+  <text x="1176" y="499" text-anchor="end" font-family="'Avenir Next','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#A9C2B5">Money left, today’s dollars</text>
+</svg>

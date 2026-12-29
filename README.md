@@ -2,7 +2,7 @@
 
 **Live app:** <https://mohammadharrisbin.github.io/sg-retirement-check/>
 
-![SG Retirement Check banner: Can you retire in Singapore?](assets/banner.webp)
+![SG Retirement Check banner: Can you retire in Singapore?](assets/banner.svg)
 
 SG Retirement Check is a small, fast, single-purpose web app for Singapore. It answers one question: **at my age, with my savings and CPF, can I retire here, and how big is my monthly gap?**
 
@@ -115,7 +115,7 @@ Node 20 or later is needed only for the tests and the live check.
 - `src/calc.js` — the pure calculation engine (shared by the page and the tests).
 - `tests/calc.test.mjs` — engine tests, including the official CPF payout rows and the three examples above.
 - `scripts/check-live.mjs` — deployment check with no browser.
-- `assets/banner.webp`, `assets/screenshot-*.webp` — README images.
+- `assets/banner.svg`, `assets/screenshot-*.webp` — README images.
 
 ## Licence and disclaimer
 
