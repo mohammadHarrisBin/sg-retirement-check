@@ -1,0 +1,35 @@
+name: Capture README screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and WebP tools
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y webp
+      - name: Capture screenshots
+        run: node scripts/capture-screenshots.mjs
+      - name: Commit screenshots
+        run: |
+          if git diff --quiet -- assets/screenshot-desktop.webp assets/screenshot-mobile.webp; then
+            echo "Screenshots are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/screenshot-desktop.webp assets/screenshot-mobile.webp
+          git commit -m "Capture README screenshots from the live app"
+          git push
