@@ -1,0 +1,16 @@
+{
+  "name": "sg-retirement-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small, fast retirement check for Singapore. See your monthly gap and whether your money lasts to 95.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 0.0.0.0",
+    "test": "node --test tests/*.test.mjs",
+    "check:live": "node scripts/check-live.mjs"
+  }
+}
