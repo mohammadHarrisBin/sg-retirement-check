@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en-SG" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F4F0E7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1714" media="(prefers-color-scheme: dark)">
+  <title>SG Retirement Check — Can you retire in Singapore?</title>
+  <meta name="description" content="A small, free calculator for Singapore. See your CPF LIFE payout, monthly retirement gap and whether your savings last to 95. No login. Works offline.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    // Apply the saved theme before first paint. This only stores a theme choice.
+    (function () {
+      try {
+        var saved = localStorage.getItem('sgrc-theme');
+        var theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (error) {}
+    })();
+  </script>
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="SG Retirement Check, back to top">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="8" fill="currentColor"></rect>
+          <path d="M8 11.5h14M8 15.5h10M8 19.5h14" fill="none" stroke="var(--brand-ink)" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="21.5" cy="15.5" r="2" fill="var(--brand-dot)"></circle>
+        </svg>
+        <span class="brand-name">SG Retirement Check</span>
+      </a>
+      <nav class="header-nav" aria-label="Page sections">
+        <a href="#how-it-works">Assumptions</a>
+        <a href="#official-numbers">Sources</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <svg class="icon icon-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8 8.6 8.6 0 1 0 20.2 14.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+          </svg>
+          <svg class="icon icon-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro wrap" aria-labelledby="page-title">
+      <p class="eyebrow">Singapore <span aria-hidden="true">·</span> CPF LIFE <span aria-hidden="true">·</span> No login</p>
+      <h1 id="page-title">Can you <em>retire</em> in Singapore?</h1>
+      <p class="intro-copy">Put in your age, savings and CPF. See your monthly gap, your CPF LIFE payout, and whether your money lasts to 95. All in today’s dollars.</p>
+      <div class="intro-meta" aria-label="About this tool">
+        <span>Free and private</span>
+        <span>Nothing you type leaves this page</span>
+        <span>CPF figures checked&nbsp;<time datetime="2026-12-29">29 Dec 2026</time></span>
+      </div>
+    </section>
+
+    <div class="workspace wrap" id="calculator">
+      <section class="form-card" aria-labelledby="form-title">
+        <div class="card-head">
+          <div>
+            <p class="step-label">Step 1</p>
+            <h2 id="form-title">Your details</h2>
+          </div>
+          <button type="button" class="text-button" id="reset-button">Reset example</button>
+        </div>
+
+        <form id="calc-form" novalidate autocomplete="off">
+          <fieldset class="form-section">
+            <legend><span class="legend-num">01</span> Your plan</legend>
+
+            <div class="field-grid two">
+              <label class="field" for="currentAge">
+                <span class="field-label">Current age</span>
+                <span class="input-wrap has-suffix">
+                  <input id="currentAge" name="currentAge" type="number" inputmode="numeric" min="18" max="70" step="1" value="35" required>
+                  <span class="suffix">yrs</span>
+                </span>
+              </label>
+              <label class="field" for="retireAge">
+                <span class="field-label">Retire at</span>
+                <span class="input-wrap has-suffix">
+                  <input id="retireAge" name="retireAge" type="number" inputmode="numeric" min="30" max="80" step="1" value="60" required>
+                  <span class="suffix">yrs</span>
+                </span>
+              </label>
+            </div>
+
+            <label class="field" for="monthlySpend">
+              <span class="field-top">
+                <span class="field-label">Monthly spending you want</span>
+                <span class="field-hint">Today’s dollars</span>
+              </span>
+              <span class="input-wrap has-prefix">
+                <span class="prefix">S$</span>
+                <input id="monthlySpend" name="monthlySpend" type="number" inputmode="numeric" min="0" step="50" value="3000" required>
+              </span>
+            </label>
+
+            <label class="field" for="payoutAge">
+              <span class="field-label">CPF LIFE starts at</span>
+              <span class="select-wrap">
+                <select id="payoutAge" name="payoutAge">
+                  <option value="65">65</option>
+                  <option value="66">66</option>
+                  <option value="67">67</option>
+                  <option value="68">68</option>
+                  <option value="69">69</option>
+                  <option value="70">70</option>
+                </select>
+              </span>
+            </label>
+
+            <div class="field" role="group" aria-labelledby="plan-label">
+              <span class="field-label" id="plan-label">CPF LIFE plan</span>
+              <div class="segmented three">
+                <label><input type="radio" name="plan" id="plan-standard" value="standard" checked><span>Standard</span></label>
+                <label><input type="radio" name="plan" id="plan-escalating" value="escalating"><span>Escalating</span></label>
+                <label><input type="radio" name="plan" id="plan-basic" value="basic"><span>Basic</span></label>
+              </div>
+            </div>
+
+            <p class="dynamic-note" id="plan-note">Standard: steady payouts for life. This is CPF’s published table.</p>
+            <p class="form-note">CPF has no “Full” plan. “Full” is a retirement sum (the FRS), not a CPF LIFE plan. Basic and Escalating payouts here are estimates.</p>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend><span class="legend-num">02</span> What you have today</legend>
+
+            <label class="field" for="cash">
+              <span class="field-top">
+                <span class="field-label">Cash and investments</span>
+                <span class="field-hint">Today, after bills</span>
+              </span>
+              <span class="input-wrap has-prefix">
+                <span class="prefix">S$</span>
+                <input id="cash" name="cash" type="number" inputmode="numeric" min="0" step="1000" value="100000">
+              </span>
+            </label>
+
+            <div class="field-grid two">
+              <label class="field" for="oa">
+                <span class="field-label">CPF Ordinary Account</span>
+                <span class="input-wrap has-prefix">
+                  <span class="prefix">S$</span>
+                  <input id="oa" name="oa" type="number" inputmode="numeric" min="0" step="1000" value="50000">
+                </span>
+              </label>
+              <label class="field" for="sa">
+                <span class="field-label" id="sa-label">CPF Special Account</span>
+                <span class="input-wrap has-prefix">
+                  <span class="prefix">S$</span>
+                  <input id="sa" name="sa" type="number" inputmode="numeric" min="0" step="1000" value="35000" aria-describedby="sa-hint">
+                </span>
+              </label>
+            </div>
+            <p class="field-footnote" id="sa-hint">At 55, your SA and OA move into a Retirement Account, up to the Full Retirement Sum.</p>
+
+            <div class="field-grid two">
+              <label class="field" for="ma">
+                <span class="field-label">CPF MediSave</span>
+                <span class="input-wrap has-prefix">
+                  <span class="prefix">S$</span>
+                  <input id="ma" name="ma" type="number" inputmode="numeric" min="0" step="1000" value="20000">
+                </span>
+              </label>
+              <label class="field" for="housingLoan">
+                <span class="field-label">Housing loan left</span>
+                <span class="input-wrap has-prefix">
+                  <span class="prefix">S$</span>
+                  <input id="housingLoan" name="housingLoan" type="number" inputmode="numeric" min="0" step="1000" value="0">
+                </span>
+              </label>
+            </div>
+            <p class="field-footnote">MediSave is not counted as retirement income. We clear the housing loan at retirement; monthly instalments are not modelled.</p>
+
+            <div class="field" role="group" aria-labelledby="home-label">
+              <span class="field-label" id="home-label">Do you own your home?</span>
+              <div class="segmented two">
+                <label><input type="radio" name="ownsHome" id="home-yes" value="yes" checked><span>Yes</span></label>
+                <label><input type="radio" name="ownsHome" id="home-no" value="no"><span>No</span></label>
+              </div>
+              <span class="field-hint">Yes means no rent in retirement.</span>
+            </div>
+
+            <label class="field conditional" id="rent-field" for="monthlyRent" hidden>
+              <span class="field-top">
+                <span class="field-label">Monthly rent</span>
+                <span class="field-hint">Added to your spending</span>
+              </span>
+              <span class="input-wrap has-prefix">
+                <span class="prefix">S$</span>
+                <input id="monthlyRent" name="monthlyRent" type="number" inputmode="numeric" min="0" step="100" value="2500">
+              </span>
+            </label>
+          </fieldset>
+
+          <fieldset class="form-section last">
+            <legend><span class="legend-num">03</span> CPF while you work</legend>
+
+            <div class="field" role="group" aria-labelledby="cpf-mode-label">
+              <span class="field-label" id="cpf-mode-label">How should we work it out?</span>
+              <div class="segmented two">
+                <label><input type="radio" name="cpfMode" id="mode-salary" value="salary" checked><span>Use my salary</span></label>
+                <label><input type="radio" name="cpfMode" id="mode-contribution" value="contribution"><span>I know my CPF</span></label>
+              </div>
+            </div>
+
+            <label class="field conditional" id="salary-field" for="salary">
+              <span class="field-label">Monthly CPF-eligible salary</span>
+              <span class="input-wrap has-prefix">
+                <span class="prefix">S$</span>
+                <input id="salary" name="salary" type="number" inputmode="numeric" min="0" step="100" value="5000" aria-describedby="salary-hint">
+              </span>
+              <span class="field-hint" id="salary-hint">At S$5,000, about S$1,850 a month in total CPF (37% for 2026).</span>
+            </label>
+
+            <label class="field conditional" id="contribution-field" for="monthlyContribution" hidden>
+              <span class="field-top">
+                <span class="field-label">Monthly CPF contribution</span>
+                <span class="field-hint">You + employer</span>
+              </span>
+              <span class="input-wrap has-prefix">
+                <span class="prefix">S$</span>
+                <input id="monthlyContribution" name="monthlyContribution" type="number" inputmode="numeric" min="0" step="50" value="1850" aria-describedby="contribution-hint">
+              </span>
+              <span class="field-hint" id="contribution-hint">We split it by 2026 age-based rules.</span>
+            </label>
+
+            <p class="form-note">Contributions stop at your retirement age. We assume pay rises keep pace with inflation.</p>
+          </fieldset>
+
+          <div class="form-actions">
+            <a class="button mobile-result-link" id="mobile-result-link" href="#result">See my result <span aria-hidden="true">↓</span></a>
+            <p class="privacy-note">Runs only in your browser. No account, no tracking, no network calls.</p>
+          </div>
+        </form>
+      </section>
+
+      <div class="results-col" id="result">
+        <h2 class="sr-only">Your retirement result</h2>
+
+        <article class="verdict-card is-not-yet" id="verdict-card" aria-labelledby="verdict-word">
+          <div class="verdict-top">
+            <span class="verdict-kicker">Your result</span>
+            <span class="verdict-tag">Estimate · today’s dollars</span>
+          </div>
+          <p class="verdict-word" id="verdict-word">Not yet.</p>
+          <p class="verdict-lead" id="verdict-lead">Save <strong>S$550</strong> a month more to retire at 60.</p>
+          <p class="verdict-note" id="verdict-note">On these assumptions, your cash runs out at 81.</p>
+        </article>
+
+        <div class="stat-grid" aria-label="Key numbers">
+          <div class="stat">
+            <p class="stat-label" id="stat-gap-label">Monthly gap from 65</p>
+            <p class="stat-value" id="stat-gap-value">S$1,090</p>
+            <p class="stat-note" id="stat-gap-note">Spending minus CPF LIFE, in today’s dollars.</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label" id="stat-pot-label">Cash pot at 60</p>
+            <p class="stat-value" id="stat-pot-value">S$397,273</p>
+            <p class="stat-note" id="stat-pot-note">After inflation, CPF OA and your housing loan.</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label" id="stat-cpf-label">CPF LIFE from 65</p>
+            <p class="stat-value" id="stat-cpf-value">S$3,460<span class="per">/mo</span></p>
+            <p class="stat-note" id="stat-cpf-note">Standard plan · in 2056 dollars · S$1,910 today.</p>
+          </div>
+        </div>
+
+        <section class="panel chart-panel" aria-labelledby="chart-title">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Money left · no extra saving</p>
+              <h3 class="panel-title" id="chart-title">Your cash, year by year</h3>
+            </div>
+            <p class="chart-summary" id="chart-summary">Runs out at 81</p>
+          </div>
+          <div class="chart-wrap" id="chart-wrap">
+            <svg class="chart" id="chart-svg" viewBox="0 0 720 300" role="img" aria-label="Chart of money left each year in retirement"></svg>
+          </div>
+          <div class="chart-foot">
+            <span class="chart-readout" id="chart-readout">Hover or tap a bar to see the balance.</span>
+            <span class="chart-legend"><i aria-hidden="true"></i>Today’s dollars, at year end</span>
+          </div>
+        </section>
+
+        <section class="panel working-panel" aria-labelledby="working-title">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">The working</p>
+              <h3 class="panel-title" id="working-title">How we got your number</h3>
+            </div>
+            <span class="panel-side">All figures are estimates</span>
+          </div>
+          <table class="working-table">
+            <caption class="sr-only">How the retirement estimate is built, in today’s dollars unless stated</caption>
+            <tbody id="working-body"></tbody>
+          </table>
+          <p class="table-note" id="working-note">CPF LIFE payouts are estimates, not promises. Your actual payout depends on CPF Board’s rules at the time.</p>
+        </section>
+
+        <p class="sr-only" id="result-status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <section class="wrap section" id="how-it-works" aria-labelledby="assumptions-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Assumptions</p>
+          <h2 id="assumptions-title">What this estimate assumes</h2>
+        </div>
+        <p>Simple rules, printed in full. Change any input above and the numbers update. An estimate is not a promise, and this is not financial advice.</p>
+      </div>
+
+      <div class="assumption-grid">
+        <article class="assumption">
+          <span class="assumption-num">01</span>
+          <div>
+            <h3>Today’s dollars</h3>
+            <p>Inflation is 2.0% a year. Spending, gaps and cash pots are shown in today’s dollars. CPF LIFE payouts are shown first in dollars at payout age, then in today’s dollars.</p>
+          </div>
+        </article>
+        <article class="assumption">
+          <span class="assumption-num">02</span>
+          <div>
+            <h3>Cash and investments</h3>
+            <p>Your cash grows 3.5% a year before inflation, or 1.47% after it. No new cash savings are added today. The “extra a month” figure is on top of your current CPF contributions.</p>
+          </div>
+        </article>
+        <article class="assumption">
+          <span class="assumption-num">03</span>
+          <div>
+            <h3>CPF balances and interest</h3>
+            <p>Ordinary Account earns 2.5% a year. Special, MediSave and Retirement Account savings earn 4%. Extra interest on the first S$60,000 is not modelled. MediSave is not counted as retirement income.</p>
+          </div>
+        </article>
+        <article class="assumption">
+          <span class="assumption-num">04</span>
+          <div>
+            <h3>CPF while working</h3>
+            <p>We use 2026 contribution and allocation rates, and the S$8,000 Ordinary Wage ceiling. Salary and CPF contributions rise with inflation (2%) until you retire. Contributions stop at retirement age.</p>
+          </div>
+        </article>
+        <article class="assumption">
+          <span class="assumption-num">05</span>
+          <div>
+            <h3>At age 55</h3>
+            <p>Special Account savings, then Ordinary Account savings, move to a Retirement Account up to the Full Retirement Sum (FRS). The FRS is S$220,400 for 2026 and S$228,200 for 2027; later years assume 3.5% growth a year. OA savings above the FRS are counted as cash available from 55.</p>
+          </div>
+        </article>
+        <article class="assumption">
+          <span class="assumption-num">06</span>
+          <div>
+            <h3>CPF LIFE payout</h3>
+            <p>Payouts start between 65 and 70. We map your projected Retirement Account at 65 to CPF’s 2026 Standard Plan table using straight lines between CPF’s rows. Ages 66 to 69 are a straight line between CPF’s 65 and 70 figures. The table is for a male member; women often get slightly less. Actual payouts can change with interest rates and life expectancy. We assume CPF LIFE applies to you and that you have at least S$60,000 when payouts start. Automatic inclusion covers citizens and PRs born in 1958 or later; older members may be on the Retirement Sum Scheme instead, which is not modelled here.</p>
+          </div>
+        </article>
+        <article class="assumption">
+          <span class="assumption-num">07</span>
+          <div>
+            <h3>Basic and Escalating plans</h3>
+            <p>CPF publishes full payout tables for the Standard Plan, not for the other two. Escalating starts 20% below Standard and rises 2% a year. Basic starts 10% below Standard and steps down to 80% of Standard at 90. These are our estimates; CPF’s Monthly Payout Estimator gives the official figures for your case.</p>
+          </div>
+        </article>
+        <article class="assumption">
+          <span class="assumption-num">08</span>
+          <div>
+            <h3>Home, horizon and other income</h3>
+            <p>You live to 95 and spend the same real amount each year. If you own your home, there is no rent. If not, rent is added. The housing loan is cleared at retirement in today’s dollars. No other income, tax, bequest, property sale or government transfer is counted.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section reference-section" id="official-numbers" aria-labelledby="official-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Official figures <span aria-hidden="true">·</span> checked 29 Dec 2026</p>
+          <h2 id="official-title">The CPF numbers behind this</h2>
+        </div>
+        <p>These are CPF Board’s own Standard Plan estimates for members turning 55 in 2026. We link to every source below. The calculator makes no network requests.</p>
+      </div>
+
+      <div class="reference-grid">
+        <div class="panel data-panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">CPF LIFE · Standard Plan</p>
+              <h3 class="panel-title">Official payout examples</h3>
+            </div>
+            <span class="panel-side">Male member</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Savings at 55</th>
+                  <th scope="col">At 65</th>
+                  <th scope="col">From 65</th>
+                  <th scope="col">From 70</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Savings at 55">S$50,000</td>
+                  <td data-label="At 65">S$82,400</td>
+                  <td data-label="From 65">S$490</td>
+                  <td data-label="From 70">S$670</td>
+                </tr>
+                <tr>
+                  <td data-label="Savings at 55">S$110,200 <span class="tag">BRS</span></td>
+                  <td data-label="At 65">S$170,100</td>
+                  <td data-label="From 65">S$950</td>
+                  <td data-label="From 70">S$1,280</td>
+                </tr>
+                <tr>
+                  <td data-label="Savings at 55">S$150,000</td>
+                  <td data-label="At 65">S$227,900</td>
+                  <td data-label="From 65">S$1,250</td>
+                  <td data-label="From 70">S$1,670</td>
+                </tr>
+                <tr>
+                  <td data-label="Savings at 55">S$220,400 <span class="tag">FRS</span></td>
+                  <td data-label="At 65">S$330,100</td>
+                  <td data-label="From 65">S$1,780</td>
+                  <td data-label="From 70">S$2,380</td>
+                </tr>
+                <tr>
+                  <td data-label="Savings at 55">S$300,000</td>
+                  <td data-label="At 65">S$445,600</td>
+                  <td data-label="From 65">S$2,380</td>
+                  <td data-label="From 70">S$3,170</td>
+                </tr>
+                <tr>
+                  <td data-label="Savings at 55">S$440,800 <span class="tag">ERS</span></td>
+                  <td data-label="At 65">S$650,100</td>
+                  <td data-label="From 65">S$3,440</td>
+                  <td data-label="From 70">S$4,580</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">CPF’s footnote: payouts may be adjusted for long-term changes in interest rates or life expectancy. Any change is expected to be small and gradual. CPF’s source table was last updated 16 June 2026.</p>
+
+          <div class="plan-key" aria-label="CPF LIFE plans at a glance">
+            <div><strong>Standard</strong><span>Steady payout for life. 100% of RA forms the premium. Official table above.</span></div>
+            <div><strong>Escalating</strong><span>Starts about 20% lower, rises 2% a year. 100% of RA forms the premium.</span></div>
+            <div><strong>Basic</strong><span>Most RA savings pay early payouts. About 10% to 20% forms the premium. Payout can fall when balances drop below S$60,000.</span></div>
+          </div>
+        </div>
+
+        <div class="panel sources-panel" id="sources">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Primary sources</p>
+              <h3 class="panel-title">Where the facts come from</h3>
+            </div>
+          </div>
+          <ol class="source-list">
+            <li>
+              <a href="https://www.cpf.gov.sg/service/article/how-much-cpf-payouts-can-i-get-every-month" target="_blank" rel="noopener noreferrer">CPF Board — How much CPF payouts can I get every month?</a>
+              <span>Standard Plan payout table. Page last updated 16 June 2026.</span>
+            </li>
+            <li>
+              <a href="https://www.cpf.gov.sg/member/retirement-income/monthly-payouts/cpf-life" target="_blank" rel="noopener noreferrer">CPF Board — CPF LIFE</a>
+              <span>Plans, payout start ages, automatic inclusion and the S$60,000 threshold.</span>
+            </li>
+            <li>
+              <a href="https://www.cpf.gov.sg/service/article/how-much-is-my-full-retirement-sum" target="_blank" rel="noopener noreferrer">CPF Board — How much is my Full Retirement Sum?</a>
+              <span>FRS by the year you turn 55. Page last updated 5 March 2026.</span>
+            </li>
+            <li>
+              <a href="https://www.cpf.gov.sg/member/infohub/educational-resources/what-is-the-cpf-retirement-sum" target="_blank" rel="noopener noreferrer">CPF Board — What is the CPF retirement sum?</a>
+              <span>BRS, FRS and ERS for 2025 to 2027.</span>
+            </li>
+            <li>
+              <a href="https://www.cpf.gov.sg/member/growing-your-savings/earning-higher-returns/earning-attractive-interest" target="_blank" rel="noopener noreferrer">CPF Board — Earning CPF interest</a>
+              <span>CPF interest rate floors for each account.</span>
+            </li>
+            <li>
+              <a href="https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay" target="_blank" rel="noopener noreferrer">CPF Board — How much CPF contributions to pay</a>
+              <span>Contribution rates, allocation rates and the S$8,000 Ordinary Wage ceiling for 2026.</span>
+            </li>
+            <li>
+              <a href="https://www.cpf.gov.sg/service/article/how-does-the-cpf-life-escalating-plan-work" target="_blank" rel="noopener noreferrer">CPF Board — How does the CPF LIFE Escalating Plan work?</a>
+              <span>2% yearly payout increase. Page last updated 11 December 2026.</span>
+            </li>
+            <li>
+              <a href="https://www.cpf.gov.sg/service/article/how-does-the-cpf-life-basic-plan-work" target="_blank" rel="noopener noreferrer">CPF Board — How does the CPF LIFE Basic Plan work?</a>
+              <span>How the Basic Plan uses Retirement Account savings.</span>
+            </li>
+          </ol>
+          <p class="table-note">For a personal figure, use CPF Board’s <a href="https://www.cpf.gov.sg/payoutestimator" target="_blank" rel="noopener noreferrer">Monthly Payout Estimator</a> or <a href="https://www.cpf.gov.sg/retirementplanner" target="_blank" rel="noopener noreferrer">Retirement Payout Planner</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">SG Retirement Check</span>
+        <span>Not affiliated with CPF Board. Estimates only, not financial advice.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/mohammadHarrisBin/sg-retirement-check" target="_blank" rel="noopener noreferrer">Source code</a>
+        <a href="https://github.com/mohammadHarrisBin/sg-retirement-check/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT licence</a>
+        <span>Checked 29 Dec 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript-note">This calculator needs JavaScript to run. It works offline after the page loads.</p>
+  </noscript>
+</body>
+</html>
