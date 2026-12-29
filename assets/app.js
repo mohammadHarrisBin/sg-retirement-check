@@ -330,7 +330,7 @@ function chartSummary(r) {
 }
 
 function defaultChartReadout(r) {
-  if (r.result.onTrack) return `At 95: ${money(result(r).cashLeftAt95)} left.`;
+  if (r.result.onTrack) return `At 95: ${money(r.result.cashLeftAt95)} left.`;
   return `${runOutLabel(r)}.`;
 }
 
@@ -765,6 +765,7 @@ window.addEventListener('resize', () => {
 });
 
 syncThemeButton();
-updateAgeRules();\updateDynamicFields();
+updateAgeRules();
+updateDynamicFields();
 markRequiredFields();
 render();
